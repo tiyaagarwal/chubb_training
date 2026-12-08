@@ -212,3 +212,20 @@ db.products.deleteOne({productId:110})
 
 // 20. Delete all Sports products
 db.products.deleteMany({category:"Sports"})
+
+
+========== Part 3: Indexes (IndexDemoDB) ==========
+
+use IndexDemoDB
+
+db.createCollection("employees")
+
+db.employees.getIndexes()
+
+db.employees.find({
+    email: "employee75000@example.com"
+})
+
+db.employees.find({
+    email: "employee75000@example.com"
+}).explain("executionStats").executionStats
