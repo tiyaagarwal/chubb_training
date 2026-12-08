@@ -1,0 +1,214 @@
+MongoDB work - 08 December 2026
+Run in MongoDB Compass shell (mongosh), localhost:27017
+
+========== Part 1: Class work (employeedb) ==========
+
+use("admin")
+
+show dbs
+
+use employeedb
+
+db
+
+db.createCollection("employees")
+
+show collections
+
+db.employees.insertOne({ employeeId: 101, name: "Rahul", department: "IT", salary: 65000, city: "Hyderabad", skills: ["C#", "SQL"] })
+
+db.employees.insertMany([
+    {
+        employeeId: 102,
+        name: "Priya",
+        department: "HR",
+        salary: 45000,
+        city: "Mumbai",
+        skills: ["Recruitment", "Excel"]
+    },
+    {
+        employeeId: 103,
+        name: "Arjun",
+        department: "IT",
+        salary: 85000,
+        city: "Hyderabad",
+        skills: ["Java", "MongoDB"]
+    },
+    {
+        employeeId: 104,
+        name: "Sneha",
+        department: "Finance",
+        salary: 55000,
+        city: "Delhi",
+        skills: ["Accounting", "Excel"]
+    },
+    {
+        employeeId: 105,
+        name: "David",
+        department: "Sales",
+        salary: 40000,
+        city: "Bangalore",
+        skills: ["Marketing", "CRM"]
+    },
+    {
+        employeeId: 106,
+        name: "Neha",
+        department: "IT",
+        salary: 75000,
+        city: "Bangalore",
+        skills: ["Python", "SQL"]
+    },
+    {
+        employeeId: 107,
+        name: "Amit",
+        department: "Finance",
+        salary: 60000,
+        city: "Mumbai",
+        skills: ["Accounting", "SQL"]
+    },
+    {
+        employeeId: 108,
+        name: "Sara",
+        department: "HR",
+        salary: 48000,
+        city: "Hyderabad",
+        skills: ["Recruitment", "Communication"]
+    }
+])
+
+db.employees.findOne({ employeeId: 103 })
+
+db.employees.find({ department: "IT" })
+
+db.employees.find({
+    salary: { $gt: 60000 }
+})
+
+db.employees.find({
+    salary: { $gte: 45000, $lte: 75000 }
+})
+
+db.employees.find({
+    department: "IT",
+    city: "Hyderabad"
+})
+
+db.employees.find({
+    $or: [
+        { department: "IT" },
+        { department: "Finance" }
+    ]
+})
+
+db.employees.find(
+    {},
+    { name: 1, salary: 1, _id: 0 }
+)
+
+db.employees.find().sort({ salary: -1 })
+
+db.employees.find().sort({ salary: -1 }).limit(3)
+
+db.employees.countDocuments()
+
+db.employees.countDocuments({
+    department: "IT"
+})
+
+db.employees.updateOne(
+    { employeeId: 101 },
+    { $set: { salary: 70000 } }
+)
+
+db.employees.updateMany(
+    { department: "IT" },
+    { $mul: { salary: 1.10 } }
+)
+
+db.employees.deleteOne({
+    employeeId: 105
+})
+
+db.employees.deleteMany({
+    department: "HR"
+})
+
+
+========== Part 2: CRUD hands-on assignment (ShoppingDB) ==========
+
+use ShoppingDB
+
+db.createCollection("products")
+
+db.products.insertMany([
+{productId:101,name:"Laptop",category:"Electronics",price:65000,stock:15,brand:"Dell",features:["SSD","WiFi","Bluetooth"]},
+{productId:102,name:"Smartphone",category:"Electronics",price:25000,stock:30,brand:"Samsung",features:["5G","Bluetooth","Touchscreen"]},
+{productId:103,name:"Headphones",category:"Electronics",price:2500,stock:50,brand:"Sony",features:["Wireless","Bluetooth"]},
+{productId:104,name:"Office Chair",category:"Furniture",price:8500,stock:20,brand:"Featherlite",features:["Adjustable","Ergonomic"]},
+{productId:105,name:"Study Table",category:"Furniture",price:12000,stock:10,brand:"IKEA",features:["Wooden","Storage"]},
+{productId:106,name:"Running Shoes",category:"Sports",price:4500,stock:40,brand:"Nike",features:["Lightweight","Waterproof"]},
+{productId:107,name:"Cricket Bat",category:"Sports",price:3500,stock:25,brand:"MRF",features:["Wooden","Lightweight"]},
+{productId:108,name:"Smart Watch",category:"Electronics",price:8000,stock:35,brand:"Samsung",features:["Bluetooth","Waterproof","Touchscreen"]},
+{productId:109,name:"Backpack",category:"Accessories",price:1800,stock:60,brand:"Puma",features:["Waterproof","Lightweight"]},
+{productId:110,name:"Sunglasses",category:"Accessories",price:3000,stock:45,brand:"Ray-Ban",features:["UV Protection","Lightweight"]}
+])
+
+// 1. Create
+db.products.insertOne({productId:111, name:"Keyboard", category:"Electronics", price:1500, stock:40, brand:"Logitech", features:["Wireless","Backlit"]})
+
+// 2. All products
+db.products.find()
+
+// 3. Product 105
+db.products.findOne({productId:105})
+
+// 4. Electronics
+db.products.find({category:"Electronics"})
+
+// 5. Price above 10000
+db.products.find({price:{$gt:10000}})
+
+// 6. Price 3000 to 15000
+db.products.find({price:{$gte:3000, $lte:15000}})
+
+// 7. Electronics with stock above 20
+db.products.find({category:"Electronics", stock:{$gt:20}})
+
+// 8. Sports or Furniture
+db.products.find({category:{$in:["Sports","Furniture"]}})
+
+// 9. Bluetooth feature
+db.products.find({features:"Bluetooth"})
+
+// 10. Projection
+db.products.find({}, {_id:0, name:1, brand:1, price:1})
+
+// 11. Top three most expensive
+db.products.find().sort({price:-1}).limit(3)
+
+// 12. Count Electronics
+db.products.countDocuments({category:"Electronics"})
+
+// 13. Laptop price 60000
+db.products.updateOne({name:"Laptop"}, {$set:{price:60000}})
+
+// 14. Smartphone stock +10
+db.products.updateOne({name:"Smartphone"}, {$inc:{stock:10}})
+
+// 15. Furniture price +15%
+db.products.updateMany({category:"Furniture"}, {$mul:{price:1.15}})
+
+// 16. Warranty for Electronics
+db.products.updateMany({category:"Electronics"}, {$set:{warranty:"2 Years"}})
+
+// 17. Add Noise Cancellation without duplicates
+db.products.updateOne({name:"Headphones"}, {$addToSet:{features:"Noise Cancellation"}})
+
+// 18. Remove Storage from Study Table
+db.products.updateOne({name:"Study Table"}, {$pull:{features:"Storage"}})
+
+// 19. Delete product 110
+db.products.deleteOne({productId:110})
+
+// 20. Delete all Sports products
+db.products.deleteMany({category:"Sports"})

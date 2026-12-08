@@ -5,4 +5,4 @@
 | Day | Date | Files | Topics |
 |-----|------|-------|--------|
 | 1 | Dec 07, 2026 | [RDBMS Fundamentals (PDF)](Dec-07th/RDBMS_Report.pdf)<br>[Employee queries (SQL)](Dec-07th/employee_queries.sql) | RDBMS, tables, primary and foreign keys, SELECT with WHERE |
-| 2 | Dec 08, 2026 | [Class queries (SQL)](Dec-08th/Dec-08th.sql) | Foreign keys, many-to-many, normalization exercise, joins, CTEs, stored procedures, BankingDB setup |
+| 2 | Dec 08, 2026 | [Class queries (SQL)](Dec-08th/Dec-08th.sql), [MongoDB work](Dec-08th/Dec-08th_mongodb.txt) | Foreign keys, many-to-many, normalization exercise, joins, CTEs, stored procedures, transactions, MongoDB CRUD |
