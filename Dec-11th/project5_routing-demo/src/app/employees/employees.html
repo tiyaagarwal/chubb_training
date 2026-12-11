@@ -1,3 +1,13 @@
-<h2>Employees Page</h2>
+<h2>Employee List</h2>
 
-<p>View and manage employee information.</p>
+@for (emp of employees; track emp.id) {
+
+    <p>
+        {{ emp.id }} - {{ emp.name }}
+
+        <a [routerLink]="['/employees', emp.id]">
+            View Details
+        </a>
+    </p>
+
+}
