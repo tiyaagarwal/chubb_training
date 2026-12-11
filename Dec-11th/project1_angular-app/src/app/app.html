@@ -1,0 +1,22 @@
+<h1>Hello, {{ title() }}</h1>
+
+<h2>1. Employee (salary buttons, checkbox, radio, text box)</h2>
+<app-employee></app-employee>
+
+<hr />
+
+<h2>2. Employee Details (data binding with ngModel)</h2>
+<app-employee-details></app-employee-details>
+
+<hr />
+
+<h2>3. Parent to Child communication (input / output)</h2>
+<p>Parent (App) salary: {{ salary }}</p>
+<app-employee-comm
+  [employeeName]="name"
+  [salary]="salary"
+  [department]="department"
+  (salaryChanged)="updateSalary($event)"
+></app-employee-comm>
+
+<router-outlet />
