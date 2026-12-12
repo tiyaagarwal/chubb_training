@@ -1,0 +1,35 @@
+<h2>Employee Registration</h2>
+
+<form (ngSubmit)="registerEmployee()">
+
+  <p>
+    <label>Employee Name:</label>
+    <input type="text" name="employeeName" [(ngModel)]="employeeName" />
+  </p>
+
+  <p>
+    <label>Email:</label>
+    <input type="email" name="email" [(ngModel)]="email" />
+  </p>
+
+  <p>
+    <label>Department:</label>
+    <select name="department" [(ngModel)]="department">
+      @for (d of departments; track d) {
+        <option [value]="d">{{ d }}</option>
+      }
+    </select>
+  </p>
+
+  <p>
+    <label>Salary:</label>
+    <input type="number" name="salary" [(ngModel)]="salary" />
+  </p>
+
+  <button type="submit">Register Employee</button>
+
+</form>
+
+@if (submitted) {
+  <h3 class="success">Employee form submitted successfully!</h3>
+}
