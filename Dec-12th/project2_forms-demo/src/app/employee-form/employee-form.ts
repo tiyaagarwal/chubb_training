@@ -9,17 +9,18 @@ import { FormsModule } from '@angular/forms';
 })
 export class EmployeeForm {
 
-  employeeName = '';
-  email = '';
-  department = 'IT';
-  salary: number | null = null;
-
-  departments = ['IT', 'HR', 'Finance', 'Sales'];
+  employee = {
+    name: '',
+    email: '',
+    department: '',
+    salary: null as number | null
+  };
 
   submitted = false;
 
   registerEmployee() {
     this.submitted = true;
+    console.log(this.employee);
   }
 
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { EmployeeForm } from './employee-form/employee-form';
 
 @Component({
@@ -8,4 +8,5 @@ import { EmployeeForm } from './employee-form/employee-form';
   templateUrl: './app.html',
 })
 export class App {
+  protected readonly title = signal('forms-demo');
 }
