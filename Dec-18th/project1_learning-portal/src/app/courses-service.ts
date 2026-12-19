@@ -26,4 +26,8 @@ export class CoursesService {
   getByCategory(category: string) {
     return this.courses.filter(course => course.category === category);
   }
+
+  getById(id: number) {
+    return this.courses.find(course => course.id === id);
+  }
 }
