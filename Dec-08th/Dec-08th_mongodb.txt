@@ -220,12 +220,48 @@ use IndexDemoDB
 
 db.createCollection("employees")
 
+// insert 100,000 employees, 1000 at a time
+for (let i = 1; i <= 100000; i += 1000) {
+
+    let employees = [];
+    for (let j = i; j < i + 1000; j++) {
+
+        employees.push({
+            employeeId: j,
+            name: "Employee" + j,
+            email: "employee" + j + "@example.com",
+            department: ["IT", "HR", "Finance", "Sales"][j % 4],
+            salary: 30000 + (j % 70000),
+            city: ["Hyderabad", "Mumbai", "Delhi"][j % 3]
+        });
+    }
+
+    db.employees.insertMany(employees);
+}
+
+db.employees.countDocuments()
+
+// before the index: only the default _id index exists
 db.employees.getIndexes()
 
 db.employees.find({
     email: "employee75000@example.com"
 })
 
+// before the index: stage is COLLSCAN and totalDocsExamined is 100000 (the whole collection is read)
 db.employees.find({
     email: "employee75000@example.com"
 }).explain("executionStats").executionStats
+
+// create an ascending index on email
+db.employees.createIndex({ email: 1 })
+
+db.employees.getIndexes()
+
+// after the index: stage is IXSCAN and totalDocsExamined is 1 (only the matching document is read)
+db.employees.find({
+    email: "employee75000@example.com"
+}).explain("executionStats").executionStats
+
+// remove the index again
+db.employees.dropIndex("email_1")

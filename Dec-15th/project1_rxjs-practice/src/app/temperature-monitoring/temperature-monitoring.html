@@ -1,0 +1,25 @@
+<h2>RxJS Demonstration: Temperature Monitoring</h2>
+
+<button (click)="startObservable()">
+    Start Monitoring
+</button>
+
+<button (click)="stopObservable()">
+    Stop Monitoring
+</button>
+
+@if (temperature() !== null) {
+
+    <p>Current temperature: {{ temperature() }} °C</p>
+
+    @if (alert()) {
+        <p style="color: red">High temperature alert (above 30 °C)</p>
+    } @else {
+        <p style="color: green">Temperature is normal</p>
+    }
+
+} @else {
+
+    <p>No reading yet.</p>
+
+}

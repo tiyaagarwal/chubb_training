@@ -20,12 +20,21 @@ class OrderValidator
     public static string? ValidateUnitPrice(decimal unitPrice) =>
         unitPrice < 0 ? "Please enter a valid non-negative price." : null;
 
+    // quantity * unit price must fit in a decimal (called only after quantity and price are valid)
+    public static string? ValidateOrderTotal(int quantity, decimal unitPrice) =>
+        unitPrice > decimal.MaxValue / quantity ? "The order total is too large." : null;
+
+    public static string? ValidateCustomerType(CustomerType customerType) =>
+        Enum.IsDefined(customerType) ? null : "Please choose a valid customer type.";
+
     public string? Validate(Order order)
     {
         string? error = ValidateName(order.CustomerName)
+            ?? ValidateCustomerType(order.CustomerType)
             ?? ValidateName(order.ProductName)
             ?? ValidateQuantity(order.Quantity)
-            ?? ValidateUnitPrice(order.UnitPrice);
+            ?? ValidateUnitPrice(order.UnitPrice)
+            ?? ValidateOrderTotal(order.Quantity, order.UnitPrice);
         if (error is not null) return error;
 
         foreach (var rule in additionalRules)

@@ -4,12 +4,11 @@ namespace OrderManagement.Services;
 
 interface IOrderStore
 {
-    // Adding an order advances the ID; removing one must not reuse it.
+    // Adding an order advances the ID, so an ID is never reused.
     long NextOrderId { get; }
     IReadOnlyList<Order> GetOrders();
     Order? FindOrder(int id);
     void AddOrder(Order order);
-    bool RemoveOrder(int id);
 }
 
 class InMemoryOrderStore : IOrderStore
@@ -25,11 +24,5 @@ class InMemoryOrderStore : IOrderStore
     {
         orders.Add(order);
         NextOrderId++;
-    }
-
-    public bool RemoveOrder(int id)
-    {
-        Order? order = FindOrder(id);
-        return order is not null && orders.Remove(order);
     }
 }
