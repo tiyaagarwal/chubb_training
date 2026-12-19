@@ -1,0 +1,15 @@
+<h2>RxJS Demonstration: Dynamic Price (interval, scan, filter)</h2>
+
+<button (click)="startObservable()">
+    Start
+</button>
+
+<button (click)="stopObservable()">
+    Stop
+</button>
+
+<p>Current price: {{ currentPrice() ?? '-' }}</p>
+
+<p>All prices: {{ allPrices().join(', ') }}</p>
+
+<p>Prices above 1000: {{ highPrices().join(', ') }}</p>

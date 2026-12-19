@@ -18,10 +18,12 @@ import { MultiplesOfFive } from './multiples-of-five/multiples-of-five';
 import { TenNumbers } from './ten-numbers/ten-numbers';
 import { HighSalaries } from './high-salaries/high-salaries';
 import { SquareNumbers } from './square-numbers/square-numbers';
+import { TemperatureMonitoring } from './temperature-monitoring/temperature-monitoring';
+import { DynamicPrice } from './dynamic-price/dynamic-price';
 
 @Component({
   selector: 'app-root',
-  imports: [RxjsDemo, ObservableBasic, ObservableSteps, OfDemo, FromDemo, TimerOnce, TimerRepeat, PipeMap, RetryDemo, SubjectDemo, NotificationDemo, BehaviorSubjectDemo, ShoppingCartDemo, CricketScore, SquareNumbers, HighSalaries, TenNumbers, MultiplesOfFive, EvenSquares],
+  imports: [RxjsDemo, ObservableBasic, ObservableSteps, OfDemo, FromDemo, TimerOnce, TimerRepeat, PipeMap, RetryDemo, SubjectDemo, NotificationDemo, BehaviorSubjectDemo, ShoppingCartDemo, CricketScore, SquareNumbers, HighSalaries, TenNumbers, MultiplesOfFive, EvenSquares, TemperatureMonitoring, DynamicPrice],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

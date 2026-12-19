@@ -1,0 +1,29 @@
+<h2>MergeMap Demonstration</h2>
+
+<button (click)="searchUser(1)">User 1</button>
+<button (click)="searchUser(2)">User 2</button>
+<button (click)="searchUser(3)">User 3</button>
+<button (click)="searchUser(4)">User 4</button>
+<button (click)="clearUsers()">Clear</button>
+
+<hr>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+
+    @for (user of users(); track $index) {
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+        </tr>
+    } @empty {
+        <tr>
+            <td colspan="3">Click a user button to load users.</td>
+        </tr>
+    }
+</table>
