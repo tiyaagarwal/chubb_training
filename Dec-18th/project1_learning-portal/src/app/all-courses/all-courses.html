@@ -1,0 +1,24 @@
+<p>Selected Category: All</p>
+
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Course</th>
+      <th>Category</th>
+      <th>Duration</th>
+      <th>Fee</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (course of courses; track course.id) {
+      <tr>
+        <td>{{ course.id }}</td>
+        <td>{{ course.name }}</td>
+        <td>{{ course.category }}</td>
+        <td>{{ course.duration }}</td>
+        <td>{{ course.fee }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
