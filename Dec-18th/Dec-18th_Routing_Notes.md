@@ -33,8 +33,12 @@ with the data already there (`route.snapshot.data['reportData']`). Navigation ev
 Loading message during the wait.
 
 ## Learning Portal exercise
-- Routes: `/home`, `/courses` (lazy, children all, development, cloud, database), `/dashboard`
-  (lazy, guarded, children profile and progress), `/login`, and `**` back to `/home`.
+- Routes: `/` (Home), `/courses`, `/courses/:id`, `/login`, `/dashboard` (children `profile` and `progress`),
+  and `**` back to Home. Courses and Dashboard are lazy loaded.
+- Courses is one page. The category filter is a query parameter (`/courses?category=Cloud`) and the page
+  shows "Selected category: Cloud" by reading `queryParamMap`. Every row has a View Details link to
+  `/courses/101` (a route parameter, read with `paramMap`). An unknown id shows "Course not found".
+- Dashboard is protected by `authGuard` and has nested Profile and Progress pages.
 - The header shows the current route (`NavigationEnd` event, `urlAfterRedirects`) and Logged in or Not logged in.
 - Login calls `https://dummyjson.com/auth/login` with HttpClient. The demo user is `emilys` and the password
   is `emilyspass` (it is `emilyspass`, not `emilypass`, checked against the API). The Profile page shows the
