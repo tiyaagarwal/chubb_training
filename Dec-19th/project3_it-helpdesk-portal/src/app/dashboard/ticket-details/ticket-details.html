@@ -1,0 +1,34 @@
+@if (ticket(); as t) {
+
+  <h3>Ticket #{{ t.id }}</h3>
+
+  <p>Issue: {{ t.issue }}</p>
+  <p>Department: {{ t.department }}</p>
+  <p>Priority: {{ t.priority }}</p>
+  <p>Raised by: {{ t.raisedBy }} on {{ t.raisedOn }}</p>
+  <p>Status: <strong [class]="t.status === 'Open' ? 'open' : 'resolved'">{{ t.status }}</strong></p>
+
+  <!-- only admins can change the status of a ticket -->
+  @if (isAdmin()) {
+
+    @if (t.status === 'Open') {
+      <button (click)="resolve()">Mark as Resolved</button>
+    } @else {
+      <button (click)="reopen()">Reopen Ticket</button>
+    }
+
+  } @else {
+
+    <p><em>Only admins can resolve or reopen tickets.</em></p>
+
+  }
+
+} @else {
+
+  <h3>Ticket not found</h3>
+
+  <p>There is no ticket with the id {{ id }}.</p>
+
+}
+
+<p><a routerLink="/dashboard/tickets" queryParamsHandling="preserve">Back to Tickets</a></p>

@@ -1,0 +1,9 @@
+<h2>Administration</h2>
+
+<p>Welcome, Administrator.</p>
+
+<p>Only users with the admin role can access this page.</p>
+
+<p>There are {{ store.open() }} open tickets waiting to be resolved.</p>
+
+<p><a routerLink="/dashboard/tickets" [queryParams]="{ status: 'Open' }">Show open tickets</a></p>

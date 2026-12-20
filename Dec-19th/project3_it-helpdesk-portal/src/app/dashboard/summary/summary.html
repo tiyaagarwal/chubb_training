@@ -1,0 +1,21 @@
+<h3>Ticket Summary</h3>
+
+<p>Total: {{ store.total() }}</p>
+<p>Open: {{ store.open() }}</p>
+<p>Resolved: {{ store.resolved() }}</p>
+
+<h4>By priority</h4>
+
+<ul>
+  @for (item of store.byPriority(); track item.priority) {
+    <li>{{ item.priority }}: {{ item.count }}</li>
+  }
+</ul>
+
+<h4>By department</h4>
+
+<ul>
+  @for (item of store.byDepartment(); track item.department) {
+    <li>{{ item.department }}: {{ item.count }}</li>
+  }
+</ul>
