@@ -1,0 +1,24 @@
+<h2>Login</h2>
+
+<p>
+  Username: <input #username type="text">
+</p>
+
+<p>
+  Password: <input #password type="password">
+</p>
+
+<button (click)="login(username.value, password.value)">Login</button>
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
+
+<hr>
+
+<p>Public demo credentials (dummyjson.com):</p>
+
+<ul>
+  <li>Admin: <code>emilys</code> / <code>emilyspass</code></li>
+  <li>Normal user: <code>averyp</code> / <code>averyppass</code></li>
+</ul>

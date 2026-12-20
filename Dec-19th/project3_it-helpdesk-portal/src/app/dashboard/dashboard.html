@@ -1,0 +1,16 @@
+<h2>Dashboard</h2>
+
+<nav>
+
+  <a routerLink="tickets" routerLinkActive="active">Tickets</a>
+
+  <!-- normal users only see Tickets, the Summary link is hidden on purpose -->
+  @if (auth.role() === 'admin') {
+    | <a routerLink="summary" routerLinkActive="active">Summary</a>
+  }
+
+</nav>
+
+<hr>
+
+<router-outlet></router-outlet>

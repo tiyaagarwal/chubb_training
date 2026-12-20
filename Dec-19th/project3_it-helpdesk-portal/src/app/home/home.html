@@ -1,0 +1,21 @@
+<h2>Home</h2>
+
+@if (auth.isLoggedIn()) {
+  <p>Welcome back, {{ auth.firstName() }}.</p>
+} @else {
+  <p>Welcome to the IT Helpdesk Portal.</p>
+}
+
+<p>Raise, track and resolve IT support tickets for every department in one place.</p>
+
+<ul>
+  <li>Tickets: see every ticket and filter by priority or status</li>
+  <li>Ticket details: open one ticket and read its full details</li>
+  <li>Admins can also resolve tickets, see the summary and open the Administration page</li>
+</ul>
+
+@if (auth.isLoggedIn()) {
+  <p><a routerLink="/dashboard">Open Dashboard</a></p>
+} @else {
+  <p>Please <a routerLink="/login">log in</a> to see the dashboard.</p>
+}
