@@ -2,7 +2,25 @@ class Program
 {
     public static void Main(string[] args)
     {
-        Console.WriteLine("--- Custom exception ---");
+        Console.WriteLine("--- Lambda expressions on a list ---");
+        LambdaListDemo.Run();
+
+        Console.WriteLine("\n--- Lambda expressions ---");
+        LambdaDemo.Run();
+
+        Console.WriteLine("\n--- Events ---");
+        EventDemo.Run();
+
+        Console.WriteLine("\n--- Delegate passed to a method ---");
+        DeliveryDelegateDemo.Run();
+
+        Console.WriteLine("\n--- Delegates ---");
+        DelegateDemo.Run();
+
+        Console.WriteLine("\n--- Hashtable ---");
+        HashtableDemo.Run();
+
+        Console.WriteLine("\n--- Custom exception ---");
         CustomExceptionDemo.Run();
 
         Console.WriteLine("\n--- throw ---");
