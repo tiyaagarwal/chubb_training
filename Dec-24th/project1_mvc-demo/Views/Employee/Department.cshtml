@@ -1,0 +1,21 @@
+@model List<IGrouping<string, Employee>>
+
+@{
+    ViewData["Title"] = "Employees by Department";
+}
+
+<h2>Employees by Department</h2>
+
+@foreach (var group in Model)
+{
+    <h4>@group.Key (@group.Count())</h4>
+
+    <ul>
+        @foreach (var e in group)
+        {
+            <li>@e.Name - @e.Salary</li>
+        }
+    </ul>
+}
+
+<a asp-controller="Employee" asp-action="Index">Back to all employees</a>

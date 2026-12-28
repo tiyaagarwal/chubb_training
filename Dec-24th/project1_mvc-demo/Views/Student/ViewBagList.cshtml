@@ -1,0 +1,9 @@
+<h1>Students (ViewBag)</h1>
+
+@* ViewBag is dynamic, so no cast is needed *@
+<ul>
+    @foreach (var student in ViewBag.Students)
+    {
+        <li>@student</li>
+    }
+</ul>

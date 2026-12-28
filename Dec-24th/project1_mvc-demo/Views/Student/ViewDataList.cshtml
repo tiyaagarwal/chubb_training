@@ -1,0 +1,16 @@
+<h1>Students (ViewData)</h1>
+
+@* ViewData returns object, so the value is cast back to List<string> before it is used *@
+@{
+    var students = ViewData["Students"] as List<string>;
+}
+
+@if (students != null)
+{
+    <ul>
+        @foreach (var student in students)
+        {
+            <li>@student</li>
+        }
+    </ul>
+}

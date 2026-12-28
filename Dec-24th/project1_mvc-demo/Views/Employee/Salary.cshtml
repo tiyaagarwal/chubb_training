@@ -1,0 +1,35 @@
+@model List<Employee>
+
+@{
+    ViewData["Title"] = "Employee Salary";
+}
+
+<h2>Employee Salary</h2>
+
+<p>
+    Total: <b>@ViewBag.Total</b> |
+    Average: <b>@ViewBag.Average</b> |
+    Highest: <b>@ViewBag.Highest</b>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Salary</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Name</td>
+                <td>@e.Department</td>
+                <td>@e.Salary</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Employee" asp-action="Index">Back to all employees</a>
