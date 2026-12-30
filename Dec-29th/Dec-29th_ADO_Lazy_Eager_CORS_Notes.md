@@ -15,7 +15,7 @@ A `Student` belongs to one `Course`, and a `Course` has many students (`CourseId
 
 Other points in the project:
 - `OnDelete(DeleteBehavior.SetNull)`: deleting a course sets `CourseId` to null on its students.
-- Lazy loading proxies drop `[JsonIgnore]` on single objects, so a JSON modifier in `Program.cs` hides the proxy field and the `Students` list.
+- Lazy loading proxies add a `lazyLoader` field and lose the `[JsonIgnore]` on `Course.Students`, so a JSON type modifier in `Program.cs` removes them from the output.
 
 ## Employee API and Angular app with CORS (project2_webapi-employee, project3_angular-employee)
 

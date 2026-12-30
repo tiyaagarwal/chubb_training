@@ -25,17 +25,17 @@ No database is used in these four exercises (in-memory data only).
 - The connection string is in `appsettings.json` and `AddDbContext` registers the context. SQLite is used here so that no server is needed. `UseSqlServer` is the only line that changes for SQL Server.
 - Migrations: `dotnet ef migrations add InitialCreate`, then `dotnet ef database update`. The tool is pinned in `dotnet-tools.json`.
 - `StudentsController` has Index, Details, Create, Edit and Delete with the matching views.
-- `project1_mvc-student` is the earlier version of the same idea with in-memory data.
+- `project1_mvc-student` is a smaller first version: one `Student` shown in a view and a Create form with validation, with no database.
 
 ## Web API with EF Core (project4_webapi-efcore-employee)
 
 - Controller with `[ApiController]` and `[Route("api/[controller]")]`.
-- GET all, GET by id, POST, PUT, DELETE, tested from Postman (`.http` file included).
+- GET all, GET by id, POST, PUT, DELETE on SQLite. An `.http` file with sample requests is included.
 - Status codes: 200 for reads, 201 with `CreatedAtAction` for POST, 204 for PUT and DELETE, 404 when the id does not exist, 400 for an invalid model or an id that does not match the body.
 
 ## Web API with a relationship (project5_webapi-product-order)
 
 - One product has many orders. `Order` holds `ProductId` and a `Product` navigation property.
-- The relationship is configured in `OnModelCreating`. Deleting a product deletes its orders (cascade).
+- A required foreign key (`ProductId` is an `int`) means EF Core uses cascade delete by default. The migration shows `ReferentialAction.Cascade`, so deleting a product deletes its orders.
 - `[JsonIgnore]` on `Order.Product` stops the product to orders to product loop when the JSON is written.
 - Creating an order reads the product price and sets `TotalAmount = price * quantity`. An unknown product returns 400.
